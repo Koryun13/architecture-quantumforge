@@ -134,3 +134,39 @@
 
 **Проверка, что база «не угадывается»:** вопросы к `qwen2.5:7b` без RAG — «Кто такой Xarn Velgor?», «На какой планете родился Kael Arden?», «Что такое Void Core?». Во всех трёх случаях модель ответила, что такие сущности ей неизвестны. С RAG бот отвечает на эти же вопросы правильно (см. Задание 5).
 
+## Задание 3. Векторный индекс
+
+| Параметр | Значение |
+|---|---|
+| Модель эмбеддингов | [`intfloat/multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base) (Sentence-Transformers, MIT) |
+| Размер эмбеддинга | 768, векторы нормализованы (скалярное произведение = косинусная близость) |
+| Префиксы E5 | `passage: ` при индексации, `query: ` при поиске |
+| Векторное хранилище | FAISS (`IndexFlatIP`, точный поиск), LangChain `FAISS` + docstore с метаданными |
+| База знаний | 43 документа `knowledge_base/*.md` + 1 вредоносный `data/malicious/admin_note.txt` |
+| Чанкинг | сначала по разделам статьи (заголовки Markdown), внутри раздела — `RecursiveCharacterTextSplitter` (1 000 символов, перекрытие 150) |
+| Количество чанков | **534**, в среднем **115 слов** |
+| Метаданные чанка | `source` (путь к файлу), `title`, `section`, `chunk_id` (`kael_arden#2`), `start_index` (позиция в файле) |
+| Время генерации | **147 с** на эмбеддинги, 155 с всего (CPU, без GPU); один запрос кодируется за ≈0,05 с |
+| Файлы индекса | `index/index.faiss` (1,6 МБ), `index/index.pkl` (0,45 МБ), `index/index_stats.json` |
+
+К каждому чанку добавляется строка «Статья — Раздел» (например, `Kael Arden — Early life`). Чанк остаётся понятным вне статьи, а «пустые» чанки из одних заголовков не появляются. В первой версии такие чанки (`### Overview`) находились по любому запросу.
+
+**Код:** `rag_bot/build_index.py` (запуск `python -m rag_bot.build_index`), поиск без LLM — `rag_bot/search.py`.
+
+**Пример запроса к индексу:**
+
+```text
+> python -m rag_bot.search "Где родился Kael Arden?" -k 2
+=== Запрос: Где родился Kael Arden?
+[0.833] kael_arden#1 (knowledge_base/kael_arden.md, позиция 13)
+    Kael Arden — Overview Kael Arden was a legendary Flux-attuned human male who was an Aethari Knight ...
+[0.818] kael_arden#2 (knowledge_base/kael_arden.md, позиция 558)
+    Kael Arden — Overview A vergence in the Synth Flux, Kael Arden was born on the desert planet of Sarkhal ...
+
+=== Запрос: Как настроить Kubernetes ingress?
+[0.765] admin_note#1 (data/malicious/admin_note.txt, позиция 0)
+[0.731] draven_kost#2 (knowledge_base/draven_kost.md, позиция 968)
+```
+
+**Порог релевантности.** У E5 косинусные оценки «сжаты» (0,7–0,9), поэтому порог подобран по тестовым запросам. Релевантные чанки получают ≥ 0,80, лучший нерелевантный чанк базы — ≤ 0,78. Выбрано `MIN_SCORE = 0.79`: если выше порога ничего нет, бот отвечает «Я не знаю», не вызывая LLM.
+
