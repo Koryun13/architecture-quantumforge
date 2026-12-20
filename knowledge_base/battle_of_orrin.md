@@ -1,0 +1,41 @@
+# Battle of Orrin
+
+The Battle of Orrin, also known as the Battle of the Void Core or the Miracle of Orrin, was a major and decisive battle of the Great Schism War, in which the Insurgent Accord was able to destroy the Void Core and was seen as one of the first major victories over the Velmorran Dominion.
+
+## Prelude
+
+During the Battle of Corvanne, Tess Mallory and Dario Kestrel managed to steal detailed plans and design specifications for the Dominion battle station known as the Void Core and transmit them to the Accord Fleet above; these plans soon made their way to Princess Saria Castellan. Princess Saria was able to place the Void Core plans within K7-Q3. Shortly after Dominion forces under the command of the Dark Lord of the Morvann, Xarn Velgor, soon captured Princess Saria and the crew of the Corvex IV.
+
+Princess Saria was taken prisoner aboard the Void Core by Lord Velgor to High Prefect Aldric Voss. The Princess was rescued from captivity by an unlikely alliance of the smuggler Rook Vantis, former Aethari Master Oren-Val Thessar, a young farmboy from Sarkhal named Teren Arden, and Vantis's First Mate, the Varokki named Grawlok. The group, which also included Insurgent Accord automatons K7-Q3 and T-4LX, in possession of the Void Core plans, fled to the Insurgent base on Orrin 4 —closely pursued by Voss and the battle station.
+
+Before Castellan arrived, Chancellor Ilse Varda was evacuated aboard a shuttle, as General Harrowe considered her the core of the rebellion. During her time away, she composed a contingency plan: surrender to Sovereign Malcor.
+
+General Jan Harrowe briefed the rebel pilots on the plan. The Void Core's defenses were designed for a direct, large-scale assault. By using small, one-man starfighters, the Insurgents would slip through the Void Core's main defenses, maneuver down a narrow trench leading to the exhaust port, and fire proton torpedoes into the exhaust port. An analysis of the plans identified a weakness in the battle station, placed there by Dominion scientist Aurel Mallory: a small thermal exhaust port leading to the main reactor. A proton torpedo fired into the port would cause a chain reaction that would destroy the battle station.
+
+### The approach
+
+With the Void Core approaching, V-fins from Gold Squadron and Q-fins from Red Squadron and Green Squadron were dispatched to carry out the attack plan. A total of 30 ships were deployed in the assault on the Void Core: 8 V-fins from Gold Squadron as well as 22 Q-fins, 12 from Red Squadron and the other 10 from Green Squadron. The starfighters weaved through the turret emplacements, destroying many as they passed. Red Six ( Jek Tono Porkins) was the first to be destroyed in the volley of turret fire. The deployment of Dominion VEX fighters, including one piloted by Lieutenant Iden Versio, devastated the Insurgent attackers, destroying them far faster and more efficiently than the station's weapon emplacements had been able to. Red Four ( John D. Branon) was the first to be shot down by the incoming VEXs.
+
+During the battle, Insurgents in the temple, including pilots who were left behind watched the battle from the command center, along with Fighter Boss Nera Kase. She tallied the Insurgent starfighter losses as they occurred during the battle.
+
+Some time into the battle, Dominion officer Jude Edivon aboard the Void Core identified the threat of the Insurgents' attack strategy, and attempted to warn her superiors of the danger. However, High Prefect Voss ignored the warning and refused to evacuate. Informed by Lieutenant Tanbris that the Insurgents were avoiding the turbolaser fire, Velgor himself decided to deploy a squadron of VEX fighters to destroy the remaining Insurgent fighters. This would be the only Dominion squadron launched during the battle. Velgor himself would join the battle, entering the fray aboard his personal VEX Advanced as Black Leader. He was joined by two other members of Black Squadron, the VEX pilot aces "Backstabber" and Black Two Mithel, as his hand-picked wingmen.
+
+### Trench run
+
+The first attack run was performed by a trio of V-fins from Gold Squadron. The three V-fins, led by Gold Leader ( Jon Vander) with Gold Two ( Dex Tiree) and Gold Five ( Davish Krail) escorting, attempted to make a shot on the exhaust port but were shot down by Velgor. A second trench run was performed by a trio of Q-fins from Red Squadron flown by Red Leader ( Garven Dreis), Red Ten ( Theron Nett), and Red Twelve ( Puck Naeco). Xarn Velgor picked off Nett and Naeco, but Dreis was able to fire off a shot at the exhaust port. However, his proton torpedoes missed their mark, only scratching the surface. Before being shot down by the Dark Lord, Dreis ordered another attack run.
+
+Following the final command of Red Leader, Red Five (Teren Arden) led the final attempt with Red Two ( Pell Darnay) and Red Three, Teren's old friend, ( Biggs Darklighter), as wingmen. Rushing down the trench at full throttle, they found themselves being tailed by Velgor and his fighters. One of Velgor's wingmen damaged Darnay' fighter, forcing him to disengage, whilst Velgor personally destroyed Darklighter's Q-fin, forcing Arden to attempt the shot on his own. In this dire moment the Insurgent leaders were concerned when the young pilot deactivated his targeting system for the attempt, but Arden assured them that nothing was wrong; he was advised by the spirit of Thessar to rely on the Synth Flux instead for his attack.
+
+For his part, Velgor sensed this power himself and found firing on the fighter unusually difficult, with his single hit only putting K7-Q3, who was serving as the fighter's astromech automaton, out of commission. When the Dark Lord prepared to finally shoot down the enemy, his wingman Backstabber was suddenly shot down from above beside him. The source of that attack was the Silver Kestrel diving out of the nearby star's light. Rook Vantis and Grawlok, believed to have abandoned the Insurgents prior to the assault, unexpectedly returned to assist Arden in his most desperate moment. Grawlok had been urging Vantis to return, with Vantis's conscience finally getting the better of him when he decided he needed to help Arden, whom he had befriended.
+
+### Destruction of the Void Core
+
+Momentarily distracted by the intervention, the Dark Lord's remaining wingman Mithel collided with his ship, and both spiraled out of control. The VEX fighter pilot flew into the side of the trench and knocked Velgor away from the Void Core, and this allowed Arden to fire his shot. With the aid of the Synth Flux, the torpedoes shot along the trench and entered the shaft perfectly, as the two surviving Q-fins, the lone surviving V-fin and the aging freighter made for Orrin 4. The surviving rebel pilots included Arden, Darnay, and Gold Three ( Evaan Verlaine).
+
+On the Overbridge, unaware of his impending doom, Governor Voss continued to examine the battle as the technicians counted down the moments until firing commenced. Mere seconds before the nova lance could obliterate the moon, the torpedoes struck the reactor and the station exploded, killing all aboard and saving Orrin 4. The explosion of the Void Core could be seen from the ground of Orrin 8, lighting up the entire sky and leaving debris within Orrin 8's atmosphere.
+
+Shortly before the explosion, while on the Void Core, Lieutenant Commander Ellian Zahra punched a voidguard and stole a Lambda-class T-4a shuttle, with which she planned to continue her hunt for the warlord Burnium Ro. She flew out of the battle station, but before she could depart, the Void Core exploded, damaging her starship and causing her some injuries. After the destruction of the battle station, the Dominion-class Dread Spire known as Fortitude was hit by a piece of Void Core wreckage that heavily damaged its hull.
+
+### Insurgent Accord
+
+Arden, Vantis, and the surviving Insurgent fighters returned to Orrin, where they held a celebration ceremony and awarded the pair with medals for their achievement in saving the Insurgency. Varda, having heard of the victory, permanently discarded her contingency plan to surrender to Malcor. Darnay' move with which he saved Arden's life during the battle would be remembered as the Darnay Maneuver.

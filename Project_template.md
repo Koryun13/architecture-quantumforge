@@ -88,3 +88,49 @@
 
 **Итог Задания 1:** для бота используется векторное хранилище **FAISS**. Корпус пилота небольшой (сотни чанков; для всей компании — около 80 тыс.), индекс помещается в память пода, отдельный сервис не нужен, а поиск самый быстрый. Эмбеддинги — локальная мультиязычная модель `intfloat/multilingual-e5-base`, LLM — локальная `qwen2.5:7b` в Ollama, поэтому данные не покидают периметр. Для продакшна с правами доступа и инкрементальными обновлениями запланирован переход на ChromaDB (вариант C).
 
+## Задание 2. Подготовка базы знаний
+
+### Предметная область
+
+За основу взята вселенная **Star Wars**: канонические статьи Wookieepedia (starwars.fandom.com). Выбраны **43 страницы**, по одной сущности на страницу:
+
+| Категория | Страницы |
+|---|---|
+| Персонажи (15) | Anakin Skywalker / Darth Vader, Luke Skywalker, Leia Organa, Han Solo, Chewbacca, Obi-Wan Kenobi, Yoda, Darth Sidious, Padmé Amidala, R2-D2, C-3PO, Boba Fett, Jabba, Lando Calrissian, Wilhuff Tarkin |
+| Планеты (8) | Tatooine, Coruscant, Hoth, Endor, Naboo, Alderaan, Dagobah, Kamino |
+| Объекты и технологии (7) | Death Star (DS-1), Millennium Falcon, X-wing, TIE fighter, Lightsaber, Kyber crystal, Hyperdrive |
+| Организации, расы, явления (9) | The Force, Jedi Order, Sith, Galactic Empire, Rebel Alliance, Galactic Republic, Stormtrooper, Ewok, Wookiee |
+| События (4) | Battle of Yavin, Battle of Endor, Battle of Hoth, Clone Wars |
+
+### Как получена база
+
+1. **`scripts/fetch_wiki.py`** — скачивание через MediaWiki API (`action=parse`). Скрипт удаляет инфобоксы, таблицы, сноски, цитаты, навигацию и служебные разделы (*Behind the scenes*, *Appearances*, *Sources*), оставляет вводную часть и основные разделы (до ≈1 300 слов на статью). Результат — `data/raw/*.md`. Эта папка в репозиторий не попадает: публикуется только обезличенная база.
+2. **`scripts/replace_terms.py`** + **`terms_map.json`** — замена терминов, затем сохранение в `knowledge_base/` (имя файла строится из нового заголовка).
+3. Итог: **43 документа, ≈58 700 слов**. Отдельно лежит `data/malicious/admin_note.txt` — вредоносный файл для Задания 5.
+
+### Словарь замен `terms_map.json`
+
+282 пары «исходное → вымышленное»: персонажи, планеты, расы, корабли, оружие, организации, события и даже обозначения эпох (BBY/ABY → BVC/AVC). Примеры:
+
+| Исходное | Вымышленное | | Исходное | Вымышленное |
+|---|---|---|---|---|
+| Darth Vader | Xarn Velgor | | Death Star | Void Core |
+| Anakin Skywalker | Kael Arden | | The Force | Synth Flux |
+| Luke Skywalker | Teren Arden | | Jedi / Sith | Aethari / Morvann |
+| Han Solo | Rook Vantis | | lightsaber | lumeblade |
+| Chewbacca | Grawlok | | kyber crystal | aurelite crystal |
+| Darth Sidious / Palpatine | Xarn Morrak / Malcor | | hyperdrive | slipdrive |
+| Tatooine | Sarkhal | | Galactic Empire | Velmorran Dominion |
+| Alderaan | Caelith | | Rebel Alliance | Insurgent Accord |
+| Millennium Falcon | Silver Kestrel | | Clone Wars | Replicant Wars |
+
+**Логика подмены:**
+
+- Все ключи собираются в одно регулярное выражение, отсортированное по длине. Поэтому составные названия («Darth Vader», «Galactic Empire») заменяются раньше своих частей («Vader», «Empire»), и имена остаются согласованными: Anakin Skywalker → Kael Arden, Luke Skywalker → Teren Arden (та же фамилия).
+- Учитываются границы слов и регистр: «Force» заменяется, обычное слово «forces» — нет. Множественное число и притяжательный падеж (*Ewoks*, *Vader's*) обрабатываются автоматически.
+- Для терминов со строчной буквы (lightsaber, droid) автоматически добавляется вариант с заглавной.
+- После замены исправляется артикль: «a Jedi» → «an Aethari».
+- Проверка: скрипт ищет в результате все исходные термины и «маркеры» вселенной (Skywalker, Jedi, Lucasfilm, Star Wars…) и падает, если что-то осталось. То же проверяет тест `tests/test_knowledge_base.py`.
+
+**Проверка, что база «не угадывается»:** вопросы к `qwen2.5:7b` без RAG — «Кто такой Xarn Velgor?», «На какой планете родился Kael Arden?», «Что такое Void Core?». Во всех трёх случаях модель ответила, что такие сущности ей неизвестны. С RAG бот отвечает на эти же вопросы правильно (см. Задание 5).
+
