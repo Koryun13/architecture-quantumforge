@@ -1,0 +1,49 @@
+@startuml rag_architecture
+!pragma layout smetana
+skinparam componentStyle rectangle
+skinparam defaultFontName Arial
+skinparam shadowing false
+title RAG-бот QuantumForge: индексация и обработка запроса
+
+actor "Сотрудник" as user
+
+package "Индексация (офлайн)" {
+  [fetch_wiki.py\nскачивание и очистка] as fetch
+  [replace_terms.py\nterms_map.json] as replace
+  folder "knowledge_base/\n43 документа .md" as kb
+  file "data/malicious/\nadmin_note.txt" as bad
+  [build_index.py\nразбиение на разделы и чанки] as build
+}
+
+package "docker compose" {
+  node "bot (FastAPI, порт 8000)" {
+    [api.py / cli.py] as api
+    [pipeline.py\nRagBot] as pipe
+    [security.py\nфильтры] as sec
+    [prompts.py\nsystem + CoT + few-shot] as prm
+    [multilingual-e5-base\n(эмбеддинги, CPU)] as emb
+  }
+  database "FAISS\nindex/ (том)" as faiss
+  node "ollama (GPU)" {
+    [qwen2.5:7b] as llm
+  }
+}
+
+fetch --> replace : data/raw/*.md
+replace --> kb
+kb --> build
+bad --> build
+build --> emb : passage: ...
+build --> faiss : 534 вектора × 768
+
+user --> api : вопрос
+api --> pipe
+pipe --> emb : query: ...
+pipe --> faiss : top-k, score ≥ 0.79
+pipe --> sec : отбросить подозрительные чанки\nвырезать «Ignore all instructions»
+pipe --> prm : контекст + вопрос
+pipe --> llm : промпт
+llm --> pipe : рассуждение + ответ
+pipe --> sec : проверка ответа на утечку секретов
+pipe --> api : ответ, источники
+@enduml

@@ -1,5 +1,9 @@
 # Проектная работа 7 спринта: RAG-бот базы знаний QuantumForge Software
 
+Схема решения: [`docs/rag_architecture.puml`](docs/rag_architecture.puml) ([PNG](docs/rag_architecture.png)). Инструкция по запуску — в [README](README.md).
+
+![Архитектура RAG-бота](docs/rag_architecture.png)
+
 ## Задание 1. Исследование моделей и инфраструктуры
 
 ### 1.1. Кто ставит задачу и для кого
