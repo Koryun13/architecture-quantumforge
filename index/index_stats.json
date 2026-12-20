@@ -1,0 +1,12 @@
+{
+  "embedding_model": "intfloat/multilingual-e5-base",
+  "embedding_dim": 768,
+  "documents": 44,
+  "chunks": 534,
+  "chunk_size_chars": 1000,
+  "chunk_overlap_chars": 150,
+  "avg_words_per_chunk": 115.3,
+  "embedding_seconds": 147.05,
+  "total_seconds": 155.36,
+  "created_at": "2026-12-20T14:59:25+00:00"
+}

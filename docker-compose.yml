@@ -1,0 +1,60 @@
+# Bot (FastAPI + FAISS index in the ./index volume) and the Ollama LLM server.
+#   docker compose up -d --build                    - start
+#   docker compose --profile index run --rm indexer - rebuild the index
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    # Without an NVIDIA GPU remove the deploy block: the model will run on CPU (slower)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 10
+
+  ollama-pull:  # one-off: pulls the model into the ollama volume
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen2.5:7b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  bot:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+    volumes:
+      - ./index:/app/index          # FAISS index
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+
+  indexer:
+    build: .
+    profiles: ["index"]
+    command: ["python", "-m", "rag_bot.build_index"]
+    volumes:
+      - ./index:/app/index
+      - ./knowledge_base:/app/knowledge_base:ro
+      - ./data/malicious:/app/data/malicious:ro
+
+volumes:
+  ollama:
+    name: qf_ollama  # model is downloaded once and survives container re-creation
