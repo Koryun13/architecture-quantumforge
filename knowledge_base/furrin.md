@@ -10,7 +10,7 @@ Furrins were sentient humanoids, averaging about one meter in height. Omnivorous
 
 ### Liberating their home
 
-When the Velmorran Dominion began operations on the moon of Sylvar with an occupation, they razed an Furrin village to erect a shield generator complex, forcing the few that survived to a close neighboring village —the Bright Tree Village —led by Chief Chirpa. Princess Saria Castellan, part of an Insurgent strike team, met and befriended Tikko W. Warrick. After meeting him, Castellan and Warrick saw a pair of Dominion voidguards confronting two other Furrins, but the Insurgent princess and Furrin were able to defeat the two soldiers.
+When the Velmorran Dominion began operations on the moon of Sylvar with an occupation, they razed a Furrin village to erect a shield generator complex, forcing the few that survived to a close neighboring village —the Bright Tree Village —led by Chief Chirpa. Princess Saria Castellan, part of an Insurgent strike team, met and befriended Tikko W. Warrick. After meeting him, Castellan and Warrick saw a pair of Dominion voidguards confronting two other Furrins, but the Insurgent princess and Furrin were able to defeat the two soldiers.
 
 Castellan was taken back to the Furrin village as a guest. Meanwhile, however, another group of Furrins captured her fellow rebels, Teren Arden, Grawlok, Rook Vantis, K7-Q3, and T-4LX. When these Furrins saw the protocol automaton T-4LX, they identified him as the Golden One who they believed had brought balance to Sylvar millennia before. Despite Tikko and Castellan's protests, the Furrin shaman Logray attempted to sacrifice them as a feast in T-4LX's honor. Arden's use of the Synth Flux to make T-4LX levitate combined with the automaton 's warnings soon changed Chief Chirpa's mind, however.
 
@@ -18,9 +18,9 @@ That night, T-4LX told the Bright Tree's Council of Elders the adventures of the
 
 ### After the Battle of Sylvar
 
-An Furrin Civil War broke out, forcing T-4LX and New Concord Captain Jaxxon T. Tumperakki to travel to Sylvar on a diplomatic mission to put a stop to the conflict. By two years after the Battle of Sylvar, many Furrins had become caf farmers. Additionally, at least one, Peekpa, had found employment with the New Concord as a slicer.
+A Furrin Civil War broke out, forcing T-4LX and New Concord Captain Jaxxon T. Tumperakki to travel to Sylvar on a diplomatic mission to put a stop to the conflict. By two years after the Battle of Sylvar, many Furrins had become caf farmers. Additionally, at least one, Peekpa, had found employment with the New Concord as a slicer.
 
-When a galaxy-wide uprising against the Iron Mandate erupted, one of the worlds to rise up was Sylvar. Warrick and his son, Pommet Warrick, witnessed the destruction of an Iron Mandate Resurgent-class Dread Spire by a Holdo maneuver.
+When a galaxy-wide uprising against the Iron Mandate erupted, one of the worlds to rise up was Sylvar. Warrick and his son, Pommet Warrick, witnessed the destruction of an Iron Mandate Resurgent-class Dread Spire by a Varrin maneuver.
 
 ## Furrins in the galaxy
 
