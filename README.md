@@ -91,4 +91,6 @@ pytest -q                            # автотесты
 | `EMBEDDING_MODEL` | `intfloat/multilingual-e5-base` | модель эмбеддингов |
 | `TOP_K` | `4` | сколько чанков искать |
 | `MIN_SCORE` | `0.79` | порог косинусной близости |
+| `CHUNK_MIN_WORDS` / `CHUNK_TARGET_WORDS` / `CHUNK_MAX_WORDS` | `100` / `180` / `240` | размер чанка в словах |
+| `CHUNK_OVERLAP_WORDS` | `35` | перекрытие соседних чанков |
 | `PROTECTION` | `full` | `off` / `prompt` / `full` — уровень защиты от инъекций |
